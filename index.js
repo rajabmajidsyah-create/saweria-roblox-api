@@ -1,17 +1,12 @@
-
-
-
-
-[[
 /*
-	========================================
-	?? BMS STUDIO SAWERIA - Avatar Update
-	========================================
-	Credit: BMS STUDIO SAWERIA
-	========================================
-	*/
+========================================
+?? BMS STUDIO SAWERIA - Avatar Update
+========================================
+Credit: BMS STUDIO SAWERIA
+========================================
+*/
 
-	const express = require('express')
+const express = require('express')
 const app = express()
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
@@ -35,55 +30,55 @@ app.post('/webhook', (req, res) => {
 
 	let jumlah = 0
 	if (body.amount) jumlah = Number(body.amount)
-		else if (body.total) jumlah = Number(body.total)
-		else if (body.amount_raw) jumlah = Number(body.amount_raw)
+	else if (body.total) jumlah = Number(body.total)
+	else if (body.amount_raw) jumlah = Number(body.amount_raw)
 
-		let pesan = body.message || body.msg || body.note || ""
+	let pesan = body.message || body.msg || body.note || ""
 
-		// Detect @username di nama ATAU pesan
-		let robloxUsername = null
+	// Detect @username di nama ATAU pesan
+	let robloxUsername = null
 
-		// Cek di nama donatur
-		const namaMatch = nama.match(/@(\w+)/)
-		if (namaMatch) {
-			robloxUsername = namaMatch[1]
-			}
+	// Cek di nama donatur
+	const namaMatch = nama.match(/@(\w+)/)
+	if (namaMatch) {
+		robloxUsername = namaMatch[1]
+	}
 
-			// Cek di pesan
-			if (!robloxUsername) {
-				const pesanMatch = pesan.match(/@(\w+)/)
-				if (pesanMatch) {
-					robloxUsername = pesanMatch[1]
-					}
-					}
+	// Cek di pesan
+	if (!robloxUsername) {
+		const pesanMatch = pesan.match(/@(\w+)/)
+		if (pesanMatch) {
+			robloxUsername = pesanMatch[1]
+		}
+	}
 
-				console.log(`?? ${nama} - Rp${jumlah} - Roblox: ${robloxUsername || 'none'}`)
+	console.log(`?? ${nama} - Rp${jumlah} - Roblox: ${robloxUsername || 'none'}`)
 
-				const waktu = Date.now()
+	const waktu = Date.now()
 
-				donasi.push({ 
-					nama, 
-					jumlah, 
-					pesan, 
-					waktu,
-					robloxUsername // Tambah field ini
-				})
+	donasi.push({ 
+		nama, 
+		jumlah, 
+		pesan, 
+		waktu,
+		robloxUsername
+	})
 
-				// Untuk top donatur, gunakan robloxUsername jika ada
-				const key = robloxUsername || nama
-				if (!topDonatur[key]) {
-					topDonatur[key] = { total: 0, count: 0, robloxUsername }
-					}
-					topDonatur[key].total += jumlah
-					topDonatur[key].count += 1
-					topDonatur[key].robloxUsername = robloxUsername
+	// Untuk top donatur, gunakan robloxUsername jika ada
+	const key = robloxUsername || nama
+	if (!topDonatur[key]) {
+		topDonatur[key] = { total: 0, count: 0, robloxUsername }
+	}
+	topDonatur[key].total += jumlah
+	topDonatur[key].count += 1
+	topDonatur[key].robloxUsername = robloxUsername
 
-					totalDonasi += jumlah
+	totalDonasi += jumlah
 
-					res.status(200).send("OK")
-					})
+	res.status(200).send("OK")
+})
 
-					app.get('/cek', (req, res) => {
+app.get('/cek', (req, res) => {
 	let data = [...donasi]
 	donasi = []
 	res.json(data)
@@ -133,22 +128,22 @@ app.get('/test', (req, res) => {
 	const namaMatch = nama.match(/@(\w+)/)
 	if (namaMatch) robloxUsername = namaMatch[1]
 
-		if (!robloxUsername) {
-			const pesanMatch = pesan.match(/@(\w+)/)
-			if (pesanMatch) robloxUsername = pesanMatch[1]
-				}
+	if (!robloxUsername) {
+		const pesanMatch = pesan.match(/@(\w+)/)
+		if (pesanMatch) robloxUsername = pesanMatch[1]
+	}
 
-			donasi.push({ nama, jumlah, pesan, waktu: Date.now(), robloxUsername })
+	donasi.push({ nama, jumlah, pesan, waktu: Date.now(), robloxUsername })
 
-			const key = robloxUsername || nama
-			if (!topDonatur[key]) {
-				topDonatur[key] = { total: 0, count: 0, robloxUsername }
-				}
-				topDonatur[key].total += jumlah
-				topDonatur[key].count += 1
-				totalDonasi += jumlah
+	const key = robloxUsername || nama
+	if (!topDonatur[key]) {
+		topDonatur[key] = { total: 0, count: 0, robloxUsername }
+	}
+	topDonatur[key].total += jumlah
+	topDonatur[key].count += 1
+	totalDonasi += jumlah
 
-				res.send(`? ${nama} - Rp${jumlah} - Roblox: ${robloxUsername || 'none'}`)
+	res.send(`? ${nama} - Rp${jumlah} - Roblox: ${robloxUsername || 'none'}`)
 })
 
 app.get('/reset', (req, res) => {
@@ -170,5 +165,3 @@ app.get('/', (req, res) => {
 app.listen(process.env.PORT || 3000, () => {
 	console.log("?? Server Running!")
 })
-
-]]
